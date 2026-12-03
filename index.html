@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#f6d6dc"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="느림마을"><style>html,body{margin:0}body{font:14px system-ui,sans-serif}[hidden]{display:none!important}</style><script>window.DV_BUILD="1795794884";</script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#f6d6dc"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="느림마을"><style>html,body{margin:0}body{font:14px system-ui,sans-serif}[hidden]{display:none!important}</style><script>window.DV_BUILD="1796292196";</script></head><body>
 <meta charset="utf-8">
 <title>도롱도롱 느림마을</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2160,7 +2160,7 @@ function teaRender(){if(!teaOn)return;var T=G.tea||{g:[],sv:0,hon:0},seats='',W0
   var h=__T('<div class="tsum">오늘 손님 <b>')+(T.sv||0)+__T('</b>명 · 받은 꿀 <b>')+(T.hon||0)+__T('</b>개</div>');
   if(G.tea)teaDay(G.tea);
   if(!T.g.length)h+=(T.dn||0)>=TEA_DAY?__T('<p class="tnone">오늘 찾아올 손님은 모두 다녀갔어요 · 내일 또 찾아와요</p>'):__T('<p class="tnone">아직 손님이 없어요 · ')+((T.nx||0)<=Date.now()?__T('곧 찾아와요'):fmtDur(Math.max(60000,T.nx-Date.now()))+__T(' 뒤에 찾아와요'))+'</p>'+((T.nx||0)-Date.now()>60000&&adPS('tea').left>0&&(adsOn()||subOn())?__T('<button type="button" id="teaAd" class="adbtn"><b>광고 보고 손님 바로 부르기</b><small>')+(adPS('tea').wait>0?Math.ceil(adPS('tea').wait/60000)+__T('분 뒤에 또 볼 수 있어요'):__T('오늘 ')+adPS('tea').left+__T('번 남았어요'))+'</small></button>':'');
-  h+=T.g.map(function(g,k){var r=recOf(g.d),hv=dishHave(g.d),nm=G.names&&G.names[g.i]||ROSTER[g.i].name;return '<div class="trow"><img src="assets/book/'+(g.i<10?'0':'')+g.i+'.webp" alt=""><span><b>'+nm+'</b><small>'+r.n+__T(' 주세요 · ')+(hv?hv+__T('개 있어요'):__T('아직 없어요'))+'</small><em class="thon">'+__T('내주면 꿀 ')+(r.sell||8)+'~'+((r.sell||8)+3)+'</em></span><button type="button" class="tsv" data-k="'+k+'"'+(hv?'':' disabled')+'>'+icH(r.ic)+__T('내주기</button></div>');}).join('');
+  h+=T.g.map(function(g,k){var r=recOf(g.d),hv=dishHave(g.d),nm=G.names&&G.names[g.i]||ROSTER[g.i].name;return '<div class="trow"><img src="assets/book/'+(g.i<10?'0':'')+g.i+'.webp" alt=""><span><b>'+nm+'</b><small>'+r.n+__T(' 주세요 · ')+(hv?hv+__T('개 있어요'):__T('아직 없어요'))+'</small><em class="thon">'+__T('내주면 꿀 ')+teaRange(r)+'</em></span><button type="button" class="tsv" data-k="'+k+'"'+(hv?'':' disabled')+'>'+icH(r.ic)+__T('내주기</button></div>');}).join('');
   h+=__T('<p class="tnote">요리는 줄기 부엌에서 만들어요 · 손님에게 내주면 장터보다 꿀을 더 받아요</p>');
   document.getElementById('teaList').innerHTML=h;
   [].forEach.call(document.querySelectorAll('#tea .tg,#tea .tsv'),function(b){b.onclick=function(){teaServe(+b.dataset.k,b);};});
@@ -3114,6 +3114,7 @@ function cozy(){var c=0,P=G.place||{};for(var k in P){var d=decoOf(P[k]);if(d)c+
 function cozyAffP(){return Math.min(.5,cozy()*.02);}
 function cozyPrice(){return Math.min(.2,cozy()*.01);}
 var HK=0.45;function hk(n){var v=n*HK+(G.hfr||0),w=Math.floor(v);G.hfr=v-w;return w;}
+function teaRange(r){var a=Math.max(1,Math.floor((r.sell||8)*HK)),b=Math.max(a,Math.round(((r.sell||8)+3)*HK));return a===b?''+a:a+'~'+b;}
 function mktP(p){return hk(p*(1+cozyPrice()));}
 function mktE(p){var D=dmDay(),e=p*(D.got>=dmCap()?.2:1)*(1+cozyPrice())*HK;return e>=.95?{h:Math.round(e)}:{k:Math.ceil(1/e)};}// what one sale gives right now (demand full = 20%): h honey, or 1 honey every k sales
 function mktNow(p){var e=mktE(p);return e.h?__T('꿀 ')+e.h:e.k+__T('번 팔면 꿀 1');}

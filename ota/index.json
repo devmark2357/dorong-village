@@ -1,6 +1,22 @@
 {
  "all": [
   {
+   "ota": 40,
+   "url": "https://dorong.laboon.online/ota/m/40.json",
+   "sha256": "78279f84b34c7aaed0bc2efd4a18298da4f432ba24cfab654051d06ed2be989e",
+   "min_native": "1.0.2",
+   "max_native": "1.0.2",
+   "at": "2026-12-03T10:03:41.971Z"
+  },
+  {
+   "ota": 39,
+   "url": "https://dorong.laboon.online/ota/m/39.json",
+   "sha256": "984009ae1c2635beb15cd58309322802b04b4e66a428b8f8caca3a899c41a80c",
+   "min_native": "1.0.1",
+   "max_native": "1.0.1",
+   "at": "2026-12-03T10:03:40.847Z"
+  },
+  {
    "ota": 38,
    "url": "https://dorong.laboon.online/ota/m/38.json",
    "sha256": "45b004e61a85ff885751273a40d5fee5f017290d09afddb0b7042d6d86e719f6",
@@ -63,22 +79,6 @@
    "min_native": "1.0.1",
    "max_native": "1.0.1",
    "at": "2026-11-27T14:15:30.549Z"
-  },
-  {
-   "ota": 30,
-   "url": "https://dorong.laboon.online/ota/m/30.json",
-   "sha256": "1609292f6194024380382b1b860e31184830a7a6aaf2e1cad1b9b7d2d75331f8",
-   "min_native": "1.0.2",
-   "max_native": "1.0.2",
-   "at": "2026-11-26T00:26:27.379Z"
-  },
-  {
-   "ota": 29,
-   "url": "https://dorong.laboon.online/ota/m/29.json",
-   "sha256": "f333d6d9c7d45180b9cb1094c11bb4d14a882dd3429113aa6e4e8519d682b121",
-   "min_native": "1.0.1",
-   "max_native": "1.0.1",
-   "at": "2026-11-26T00:26:26.252Z"
   }
  ]
 }
